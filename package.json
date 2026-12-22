@@ -1,0 +1,17 @@
+{
+  "name": "midiyamahahelper",
+  "version": "1.0.0",
+  "description": "Bridge between keyboard MIDI (Yamaha) and a FTP server",
+  "main": "ftp-server.js",
+  "scripts": {
+    "run": "node ftp-server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ftp-srv": "^4.6.3",
+    "jzz": "^1.9.6"
+  }
+}
