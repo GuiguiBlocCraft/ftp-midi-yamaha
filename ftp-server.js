@@ -1,7 +1,8 @@
 const JZZ = require('jzz')
 const { FtpSrv } = require('ftp-srv')
 const { Writable } = require('stream')
-const YamahaHelper = require('./lib/helper')
+const { YamahaHelper } = require('./yamaha-helper')
+const FileStat = require('./filestat')
 
 const midi = JZZ()
 const portOut = midi.openMidiOut("Digital Keyboard")
@@ -188,28 +189,4 @@ async function quit() {
 async function enableSmart() {
 	let isActive = await helper.checkSmart()
 	if(!isActive) await helper.enableSmart()
-}
-
-class FileStat {
-	constructor(name, type, size, date) {
-		this.name = name
-		this.type = type
-		this.size = size
-		this.atime = isNaN(date) ? null : date
-		this.mtime = isNaN(date) ? null : date
-
-		this._isDirectory = type === 'd'
-	}
-
-	isDirectory() {
-		return this._isDirectory
-	}
-
-	isFile() {
-		return !this._isDirectory
-	}
-
-	isSymbolicLink() {
-		return false
-	}
 }
